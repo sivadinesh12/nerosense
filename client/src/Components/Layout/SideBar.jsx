@@ -8,7 +8,7 @@ import {
   Brain,
 } from "lucide-react";
 
-const Sidebar = ({ activeTab, setActiveTab }) => {
+const Sidebar = ({ activeTab, setActiveTab, onLogout }) => {
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
     { id: "assessment", label: "Self-Assessment", icon: Activity },
@@ -40,7 +40,16 @@ const Sidebar = ({ activeTab, setActiveTab }) => {
               {item.label}
             </button>
           ))}
-          <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition">
+
+          {/* UPDATED PROFILE BUTTON */}
+          <button
+            onClick={() => setActiveTab("profile")}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+              activeTab === "profile"
+                ? "bg-indigo-50 text-indigo-700"
+                : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+            }`}
+          >
             <User size={18} />
             Profile
           </button>
@@ -48,7 +57,10 @@ const Sidebar = ({ activeTab, setActiveTab }) => {
       </div>
 
       <div className="mt-auto p-6 border-t border-slate-100">
-        <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-red-500 hover:bg-red-50 transition">
+        <button
+          onClick={onLogout}
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-red-500 hover:bg-red-50 transition"
+        >
           <LogOut size={18} />
           Logout
         </button>
